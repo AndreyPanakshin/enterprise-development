@@ -21,7 +21,7 @@ jobs:
         run: dotnet restore FitnessClub.slnx
 
       - name: Build project
-        run: dotnet build FitnessClub.slnx --no-restore
+        run: dotnet build FitnessClub.slnx --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet test FitnessClub.slnx --no-restore --configuration Release
+        run: dotnet test --solution FitnessClub.slnx --configuration Release --no-build

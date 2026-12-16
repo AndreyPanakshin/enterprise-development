@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\FitnessClub.Domain\FitnessClub.Domain.csproj" />
+    <ProjectReference Include="..\..\src\FitnessClub.Generator\FitnessClub.Generator.csproj" />
   </ItemGroup>
 
 </Project>
