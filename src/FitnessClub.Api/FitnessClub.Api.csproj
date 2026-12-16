@@ -13,6 +13,8 @@
     <ProjectReference Include="..\FitnessClub.Domain\FitnessClub.Domain.csproj" />
     <ProjectReference Include="..\FitnessClub.Application\FitnessClub.Application.csproj" />
     <ProjectReference Include="..\FitnessClub.Application.Contracts\FitnessClub.Application.Contracts.csproj" />
+    <ProjectReference Include="..\FitnessClub.Contracts\FitnessClub.Contracts.csproj" />
+    <ProjectReference Include="..\FitnessClub.Infrastructure.Nats\FitnessClub.Infrastructure.Nats.csproj" />
     <ProjectReference Include="..\FitnessClub.Repositories.Ef\FitnessClub.Repositories.Ef.csproj" />
     <ProjectReference Include="..\FitnessClub.ServiceDefaults\FitnessClub.ServiceDefaults.csproj" />
   </ItemGroup>

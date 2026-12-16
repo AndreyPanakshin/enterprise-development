@@ -1,5 +1,6 @@
 using FitnessClub.Application.Contracts;
 using FitnessClub.Application.Contracts.PersonalTrainingSessions;
+using FitnessClub.Contracts;
 using FitnessClub.Domain.Entities;
 using FitnessClub.Domain.Repositories;
 using Microsoft.Extensions.Logging;

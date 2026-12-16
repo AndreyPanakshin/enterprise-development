@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FitnessClub.Domain\FitnessClub.Domain.csproj" />
+    <ProjectReference Include="..\FitnessClub.Application.Contracts\FitnessClub.Application.Contracts.csproj" />
+    <ProjectReference Include="..\FitnessClub.Contracts\FitnessClub.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.23">

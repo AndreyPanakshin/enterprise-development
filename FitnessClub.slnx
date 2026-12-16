@@ -4,7 +4,10 @@
     <Project Path="src/FitnessClub.AppHost/FitnessClub.AppHost.csproj" />
     <Project Path="src/FitnessClub.Application.Contracts/FitnessClub.Application.Contracts.csproj" />
     <Project Path="src/FitnessClub.Application/FitnessClub.Application.csproj" />
+    <Project Path="src/FitnessClub.Contracts/FitnessClub.Contracts.csproj" />
     <Project Path="src/FitnessClub.Domain/FitnessClub.Domain.csproj" />
+    <Project Path="src/FitnessClub.Generator/FitnessClub.Generator.csproj" />
+    <Project Path="src/FitnessClub.Infrastructure.Nats/FitnessClub.Infrastructure.Nats.csproj" />
     <Project Path="src/FitnessClub.Repositories.Ef/FitnessClub.Repositories.Ef.csproj" />
     <Project Path="src/FitnessClub.Repositories/FitnessClub.Repositories.csproj" />
     <Project Path="src/FitnessClub.ServiceDefaults/FitnessClub.ServiceDefaults.csproj" />

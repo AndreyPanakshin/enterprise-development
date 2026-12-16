@@ -1,5 +1,6 @@
 using FitnessClub.Application.Contracts;
 using FitnessClub.Application.Contracts.PersonalTrainingSessions;
+using FitnessClub.Contracts;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FitnessClub.Api.Controllers;
