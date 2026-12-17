@@ -14,7 +14,6 @@ var nats = builder.AddNats("nats")
 builder.AddContainer("nui", "ghcr.io/nats-nui/nui", "latest")
     .WithHttpEndpoint(targetPort: 31311)
     .WithArgs("--proto-schemas-path=/tmp/protoschemas", "--cddl-schemas-path=/tmp/cddlschemas")
-    .WithReference(nats)
     .WaitFor(nats);
 
 var api = builder.AddProject<Projects.FitnessClub_Api>("fitnessclub-api")
