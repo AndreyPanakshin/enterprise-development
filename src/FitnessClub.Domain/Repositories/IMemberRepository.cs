@@ -7,6 +7,8 @@ namespace FitnessClub.Domain.Repositories;
 /// </summary>
 public interface IMemberRepository : IRepository<Member, int>
 {
-    /// <summary>Получает клиентов с просроченными абонементами, отсортированных по ФИО</summary>
+    /// <summary>
+    /// Получает клиентов с просроченными абонементами, отсортированных по ФИО
+    /// </summary>
     public Task<IReadOnlyList<Member>> GetExpiredSubscriptions(DateOnly today);
 }

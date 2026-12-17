@@ -4,10 +4,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitnessClub.Repositories.Ef.Repositories;
 
-/// <summary>Загружает идентификаторы участников тренировок из MySQL.</summary>
+/// <summary>
+/// Загружает идентификаторы участников тренировок из MySQL.
+/// </summary>
 public sealed class SessionReferenceReader(FitnessClubDbContext context) : ISessionReferenceReader
 {
-    /// <summary>Получает оба списка одним запросом без загрузки персональных данных.</summary>
+    /// <summary>
+    /// Получает оба списка одним запросом без загрузки персональных данных.
+    /// </summary>
     public async Task<SessionReferences> GetAsync(CancellationToken cancellationToken)
     {
         var ids = await context.Members

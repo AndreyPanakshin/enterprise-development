@@ -17,7 +17,9 @@ public class PersonalTrainingSessionService(
     ILogger<PersonalTrainingSessionService> logger)
     : IApplicationService<PersonalTrainingSessionDto, PersonalTrainingSessionCreateUpdateDto, int>
 {
-    /// <summary>Создает запись на персональную тренировку</summary>
+    /// <summary>
+    /// Создает запись на персональную тренировку
+    /// </summary>
     public async Task<PersonalTrainingSessionDto> Create(PersonalTrainingSessionCreateUpdateDto dto)
     {
         logger.LogInformation("Запись клиента на персональное занятие");
@@ -38,7 +40,9 @@ public class PersonalTrainingSessionService(
         return MapToDto(entity);
     }
 
-    /// <summary>Получает тренировку по идентификатору</summary>
+    /// <summary>
+    /// Получает тренировку по идентификатору
+    /// </summary>
     public async Task<PersonalTrainingSessionDto?> Get(int id)
     {
         logger.LogInformation("Запрос тренировки по ID: {Id}", id);
@@ -46,7 +50,9 @@ public class PersonalTrainingSessionService(
         return target is null ? null : MapToDto(target);
     }
 
-    /// <summary>Получает список всех тренировок</summary>
+    /// <summary>
+    /// Получает список всех тренировок
+    /// </summary>
     public async Task<IList<PersonalTrainingSessionDto>> GetAll()
     {
         logger.LogInformation("Выгрузка всех запланированных тренировок");
@@ -54,7 +60,9 @@ public class PersonalTrainingSessionService(
         return sessions.Select(MapToDto).ToList();
     }
 
-    /// <summary>Обновляет параметры тренировки</summary>
+    /// <summary>
+    /// Обновляет параметры тренировки
+    /// </summary>
     public async Task<PersonalTrainingSessionDto> Update(PersonalTrainingSessionCreateUpdateDto dto, int id)
     {
         logger.LogInformation("Изменение параметров тренировки ID: {Id}", id);
@@ -73,7 +81,9 @@ public class PersonalTrainingSessionService(
         return MapToDto(session);
     }
 
-    /// <summary>Удаляет тренировку</summary>
+    /// <summary>
+    /// Удаляет тренировку
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         logger.LogInformation("Отмена/удаление тренировки ID: {Id}", id);

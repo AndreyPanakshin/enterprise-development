@@ -13,13 +13,19 @@ public class TrainingSessionRepository : ITrainingSessionRepository
 
     public TrainingSessionRepository(DataSeed data) => _sessions = data.TrainingSessions;
 
-    /// <summary>Получает тренировку по идентификатору</summary>
+    /// <summary>
+    /// Получает тренировку по идентификатору
+    /// </summary>
     public Task<TrainingSession?> Get(int id) => Task.FromResult(_sessions.SingleOrDefault(s => s.Id == id));
 
-    /// <summary>Получает все тренировки</summary>
+    /// <summary>
+    /// Получает все тренировки
+    /// </summary>
     public Task<IReadOnlyList<TrainingSession>> GetAll() => Task.FromResult<IReadOnlyList<TrainingSession>>(_sessions);
 
-    /// <summary>Добавляет тренировку</summary>
+    /// <summary>
+    /// Добавляет тренировку
+    /// </summary>
     public Task Add(TrainingSession entity)
     {
         entity.Id = _sessions.Count == 0 ? 1 : _sessions.Max(s => s.Id) + 1;
@@ -27,7 +33,9 @@ public class TrainingSessionRepository : ITrainingSessionRepository
         return Task.CompletedTask;
     }
 
-    /// <summary>Обновляет тренировку</summary>
+    /// <summary>
+    /// Обновляет тренировку
+    /// </summary>
     public Task Update(TrainingSession entity)
     {
         var idx = _sessions.FindIndex(s => s.Id == entity.Id);
@@ -37,26 +45,34 @@ public class TrainingSessionRepository : ITrainingSessionRepository
         return Task.CompletedTask;
     }
 
-    /// <summary>Удаляет тренировку</summary>
+    /// <summary>
+    /// Удаляет тренировку
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         var target = await Get(id);
         return target is not null && _sessions.Remove(target);
     }
 
-    /// <summary>Проверяет наличие тренировок у клиента</summary>
+    /// <summary>
+    /// Проверяет наличие тренировок у клиента
+    /// </summary>
     public Task<bool> HasSessionsForMember(int memberId)
     {
         return Task.FromResult(_sessions.AsQueryable().Any(s => s.Member.Id == memberId));
     }
 
-    /// <summary>Проверяет наличие тренировок у тренера</summary>
+    /// <summary>
+    /// Проверяет наличие тренировок у тренера
+    /// </summary>
     public Task<bool> HasSessionsForTrainer(int trainerId)
     {
         return Task.FromResult(_sessions.AsQueryable().Any(s => s.Trainer.Id == trainerId));
     }
 
-    /// <summary>Получает тренировки клиента</summary>
+    /// <summary>
+    /// Получает тренировки клиента
+    /// </summary>
     public Task<IReadOnlyList<TrainingSession>> GetByMember(int memberId)
     {
         IReadOnlyList<TrainingSession> result = _sessions.AsQueryable()
@@ -65,7 +81,9 @@ public class TrainingSessionRepository : ITrainingSessionRepository
         return Task.FromResult(result);
     }
 
-    /// <summary>Получает тренировки тренера</summary>
+    /// <summary>
+    /// Получает тренировки тренера
+    /// </summary>
     public Task<IReadOnlyList<TrainingSession>> GetByTrainer(int trainerId)
     {
         IReadOnlyList<TrainingSession> result = _sessions.AsQueryable()
@@ -74,21 +92,27 @@ public class TrainingSessionRepository : ITrainingSessionRepository
         return Task.FromResult(result);
     }
 
-    /// <summary>Проверяет, зарегистрирован ли зал в системе</summary>
+    /// <summary>
+    /// Проверяет, зарегистрирован ли зал в системе
+    /// </summary>
     public Task<bool> HallExists(string hallName)
     {
         return Task.FromResult(_sessions.AsQueryable()
             .Any(s => s.HallName.Equals(hallName, StringComparison.OrdinalIgnoreCase)));
     }
 
-    /// <summary>Проверяет занятость зала в указанное время</summary>
+    /// <summary>
+    /// Проверяет занятость зала в указанное время
+    /// </summary>
     public Task<bool> HasSessionInHall(string hallName, DateTime checkTime)
     {
         return Task.FromResult(_sessions.AsQueryable()
             .Any(s => s.HallName.Equals(hallName, StringComparison.OrdinalIgnoreCase) && s.DateTime == checkTime));
     }
 
-    /// <summary>Получает тренировки зала за указанный период</summary>
+    /// <summary>
+    /// Получает тренировки зала за указанный период
+    /// </summary>
     public Task<IReadOnlyList<TrainingSession>> GetByHallAndPeriod(string hallName, DateTime start, DateTime end)
     {
         IReadOnlyList<TrainingSession> result = _sessions.AsQueryable()
@@ -98,7 +122,9 @@ public class TrainingSessionRepository : ITrainingSessionRepository
         return Task.FromResult(result);
     }
 
-    /// <summary>Получает идентификаторы пяти самых популярных тренеров</summary>
+    /// <summary>
+    /// Получает идентификаторы пяти самых популярных тренеров
+    /// </summary>
     public Task<IReadOnlyList<int>> GetTopFiveTrainerIds()
     {
         IReadOnlyList<int> result = _sessions.AsQueryable()

@@ -9,7 +9,9 @@ namespace FitnessClub.Repositories.Ef.Repositories;
 /// </summary>
 public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerRepository
 {
-    /// <summary>Получает тренера по идентификатору</summary>
+    /// <summary>
+    /// Получает тренера по идентификатору
+    /// </summary>
     public async Task<Trainer?> Get(int id)
     {
         return await context.Trainers
@@ -17,7 +19,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
             .FirstOrDefaultAsync(t => t.Id == id);
     }
 
-    /// <summary>Получает всех тренеров</summary>
+    /// <summary>
+    /// Получает всех тренеров
+    /// </summary>
     public async Task<IReadOnlyList<Trainer>> GetAll()
     {
         return await context.Trainers
@@ -25,7 +29,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
             .ToListAsync();
     }
 
-    /// <summary>Добавляет тренера</summary>
+    /// <summary>
+    /// Добавляет тренера
+    /// </summary>
     public async Task Add(Trainer entity)
     {
         var specialization = await context.Specializations.FindAsync(entity.Specialization.Id)
@@ -35,7 +41,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
         await context.SaveChangesAsync();
     }
 
-    /// <summary>Обновляет тренера</summary>
+    /// <summary>
+    /// Обновляет тренера
+    /// </summary>
     public async Task Update(Trainer entity)
     {
         var trainer = await context.Trainers.FirstOrDefaultAsync(t => t.Id == entity.Id)
@@ -47,7 +55,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
         await context.SaveChangesAsync();
     }
 
-    /// <summary>Удаляет тренера</summary>
+    /// <summary>
+    /// Удаляет тренера
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         var trainer = await context.Trainers.FindAsync(id);
@@ -57,13 +67,17 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
         return true;
     }
 
-    /// <summary>Проверяет наличие тренеров указанной специализации</summary>
+    /// <summary>
+    /// Проверяет наличие тренеров указанной специализации
+    /// </summary>
     public Task<bool> HasTrainersForSpecialization(int specializationId)
     {
         return context.Trainers.AnyAsync(t => t.Specialization.Id == specializationId);
     }
 
-    /// <summary>Получает тренеров указанной специализации</summary>
+    /// <summary>
+    /// Получает тренеров указанной специализации
+    /// </summary>
     public async Task<IReadOnlyList<Trainer>> GetBySpecialization(int specializationId)
     {
         return await context.Trainers
@@ -73,7 +87,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
             .ToListAsync();
     }
 
-    /// <summary>Получает тренеров со стажем не менее указанного</summary>
+    /// <summary>
+    /// Получает тренеров со стажем не менее указанного
+    /// </summary>
     public async Task<IReadOnlyList<Trainer>> GetWithMinExperience(int minYears)
     {
         return await context.Trainers
@@ -83,7 +99,9 @@ public class TrainerEfRepository(FitnessClubDbContext context) : ITrainerReposit
             .ToListAsync();
     }
 
-    /// <summary>Получает тренеров по списку идентификаторов</summary>
+    /// <summary>
+    /// Получает тренеров по списку идентификаторов
+    /// </summary>
     public async Task<IReadOnlyList<Trainer>> GetByIds(IReadOnlyCollection<int> ids)
     {
         return await context.Trainers

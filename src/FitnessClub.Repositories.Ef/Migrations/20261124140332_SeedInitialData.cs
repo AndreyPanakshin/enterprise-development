@@ -10,7 +10,9 @@ namespace FitnessClub.Repositories.Ef.Migrations;
 /// </summary>
 public partial class SeedInitialData : Migration
 {
-    /// <summary>Вставляет начальные данные</summary>
+    /// <summary>
+    /// Вставляет начальные данные
+    /// </summary>
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.InsertData(
@@ -98,7 +100,9 @@ public partial class SeedInitialData : Migration
             });
     }
 
-    /// <summary>Удаляет начальные данные</summary>
+    /// <summary>
+    /// Удаляет начальные данные
+    /// </summary>
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DeleteData(

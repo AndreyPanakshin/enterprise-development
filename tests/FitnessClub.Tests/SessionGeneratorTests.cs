@@ -5,7 +5,9 @@ using Microsoft.Extensions.Options;
 
 namespace FitnessClub.Tests;
 
-/// <summary>Проверки правил генерации тренировок.</summary>
+/// <summary>
+/// Проверки правил генерации тренировок.
+/// </summary>
 public sealed class SessionGeneratorTests
 {
     private readonly SessionGenerator _generator = new(Options.Create(new GeneratorOptions
@@ -13,7 +15,9 @@ public sealed class SessionGeneratorTests
         Halls = ["Зал A", "Зал C"]
     }));
 
-    /// <summary>Генератор использует только существующие идентификаторы и заданные залы.</summary>
+    /// <summary>
+    /// Генератор использует только существующие идентификаторы и заданные залы.
+    /// </summary>
     [Fact]
     public void GenerateUsesAvailableReferences()
     {
@@ -32,7 +36,9 @@ public sealed class SessionGeneratorTests
         }
     }
 
-    /// <summary>Запись невозможна без клиента или тренера.</summary>
+    /// <summary>
+    /// Запись невозможна без клиента или тренера.
+    /// </summary>
     [Fact]
     public void GenerateSkipsEmptyReferences()
     {
@@ -40,7 +46,9 @@ public sealed class SessionGeneratorTests
         Assert.Null(_generator.Generate(new SessionReferences([4], [])));
     }
 
-    /// <summary>Контракт отклоняет неверные ссылки, пустое название зала и отсутствие даты.</summary>
+    /// <summary>
+    /// Контракт отклоняет неверные ссылки, пустое название зала и отсутствие даты.
+    /// </summary>
     [Theory]
     [InlineData(0, 7, "Зал A", true)]
     [InlineData(3, -1, "Зал B", true)]

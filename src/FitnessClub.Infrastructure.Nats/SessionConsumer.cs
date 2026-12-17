@@ -13,7 +13,9 @@ using NATS.Net;
 
 namespace FitnessClub.Infrastructure.Nats;
 
-/// <summary>Получает записи из JetStream и передаёт их сервису персональных тренировок.</summary>
+/// <summary>
+/// Получает записи из JetStream и передаёт их сервису персональных тренировок.
+/// </summary>
 internal sealed class SessionConsumer(
     INatsClient client,
     IServiceScopeFactory scopeFactory,
@@ -23,7 +25,9 @@ internal sealed class SessionConsumer(
     private const string StreamName = "FITNESSCLUB";
     private const string ConsumerName = "fitnessclub-api";
 
-    /// <summary>Создаёт поток и постоянного потребителя с явным подтверждением доставки.</summary>
+    /// <summary>
+    /// Создаёт поток и постоянного потребителя с явным подтверждением доставки.
+    /// </summary>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var jetStream = client.CreateJetStreamContext();
@@ -65,7 +69,9 @@ internal sealed class SessionConsumer(
         }
     }
 
-    /// <summary>Различает ошибку данных, временный сбой и успешное сохранение.</summary>
+    /// <summary>
+    /// Различает ошибку данных, временный сбой и успешное сохранение.
+    /// </summary>
     private async Task HandleAsync(
         INatsJSMsg<PersonalTrainingSessionCreateUpdateDto> message, CancellationToken cancellationToken)
     {

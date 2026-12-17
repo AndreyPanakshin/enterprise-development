@@ -8,7 +8,8 @@ namespace FitnessClub.Contracts;
 public sealed class PersonalTrainingSessionCreateUpdateDto : IValidatableObject
 {
     /// <summary>
-    /// Идентификатор клиента</summary>
+    /// Идентификатор клиента
+    /// </summary>
     [Range(1, int.MaxValue)]
     public int MemberId { get; set; }
 

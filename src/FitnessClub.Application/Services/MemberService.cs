@@ -14,7 +14,9 @@ public class MemberService(
     ITrainingSessionRepository sessionRepo,
     ILogger<MemberService> logger) : IMemberService
 {
-    /// <summary>Создает нового клиента</summary>
+    /// <summary>
+    /// Создает нового клиента
+    /// </summary>
     public async Task<MemberDto> Create(MemberCreateUpdateDto dto)
     {
         logger.LogInformation("Запуск создания нового клиента");
@@ -40,7 +42,9 @@ public class MemberService(
         return MapToDto(entity);
     }
 
-    /// <summary>Получает клиента по идентификатору</summary>
+    /// <summary>
+    /// Получает клиента по идентификатору
+    /// </summary>
     public async Task<MemberDto?> Get(int id)
     {
         logger.LogInformation("Поиск клиента по ID: {Id}", id);
@@ -53,7 +57,9 @@ public class MemberService(
         return MapToDto(target);
     }
 
-    /// <summary>Получает список всех клиентов</summary>
+    /// <summary>
+    /// Получает список всех клиентов
+    /// </summary>
     public async Task<IList<MemberDto>> GetAll()
     {
         logger.LogInformation("Выгрузка полного списка клиентов");
@@ -61,7 +67,9 @@ public class MemberService(
         return members.Select(MapToDto).ToList();
     }
 
-    /// <summary>Обновляет данные клиента</summary>
+    /// <summary>
+    /// Обновляет данные клиента
+    /// </summary>
     public async Task<MemberDto> Update(MemberCreateUpdateDto dto, int id)
     {
         logger.LogInformation("Обновление данных клиента с ID: {Id}", id);
@@ -85,7 +93,9 @@ public class MemberService(
         return MapToDto(target);
     }
 
-    /// <summary>Удаляет клиента, если у него нет тренировок</summary>
+    /// <summary>
+    /// Удаляет клиента, если у него нет тренировок
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         logger.LogInformation("Попытка удаления клиента с ID: {Id}", id);
@@ -99,7 +109,9 @@ public class MemberService(
         return await memberRepo.Delete(id);
     }
 
-    /// <summary>Возвращает персональные тренировки клиента</summary>
+    /// <summary>
+    /// Возвращает персональные тренировки клиента
+    /// </summary>
     public async Task<IReadOnlyList<PersonalTrainingSessionDto>> GetPersonalTrainingSessions(int memberId)
     {
         logger.LogInformation("Выгрузка тренировок для клиента #{Id}", memberId);

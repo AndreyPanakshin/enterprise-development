@@ -8,7 +8,9 @@ namespace FitnessClub.Repositories.Ef;
 /// </summary>
 public class FitnessClubDbContextFactory : IDesignTimeDbContextFactory<FitnessClubDbContext>
 {
-    /// <summary>Создает контекст с настройками MySQL для генерации миграций</summary>
+    /// <summary>
+    /// Создает контекст с настройками MySQL для генерации миграций
+    /// </summary>
     public FitnessClubDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<FitnessClubDbContext>()

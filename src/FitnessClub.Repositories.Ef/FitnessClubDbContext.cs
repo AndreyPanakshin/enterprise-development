@@ -8,19 +8,29 @@ namespace FitnessClub.Repositories.Ef;
 /// </summary>
 public class FitnessClubDbContext(DbContextOptions<FitnessClubDbContext> options) : DbContext(options)
 {
-    /// <summary>Клиенты клуба</summary>
+    /// <summary>
+    /// Клиенты клуба
+    /// </summary>
     public DbSet<Member> Members => Set<Member>();
 
-    /// <summary>Тренеры клуба</summary>
+    /// <summary>
+    /// Тренеры клуба
+    /// </summary>
     public DbSet<Trainer> Trainers => Set<Trainer>();
 
-    /// <summary>Специализации тренеров</summary>
+    /// <summary>
+    /// Специализации тренеров
+    /// </summary>
     public DbSet<Specialization> Specializations => Set<Specialization>();
 
-    /// <summary>Персональные тренировки</summary>
+    /// <summary>
+    /// Персональные тренировки
+    /// </summary>
     public DbSet<TrainingSession> TrainingSessions => Set<TrainingSession>();
 
-    /// <summary>Настройка модели данных</summary>
+    /// <summary>
+    /// Настройка модели данных
+    /// </summary>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Member>(entity =>

@@ -9,7 +9,9 @@ namespace FitnessClub.Repositories.Ef.Repositories;
 /// </summary>
 public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITrainingSessionRepository
 {
-    /// <summary>Получает тренировку по идентификатору</summary>
+    /// <summary>
+    /// Получает тренировку по идентификатору
+    /// </summary>
     public async Task<TrainingSession?> Get(int id)
     {
         return await context.TrainingSessions
@@ -18,7 +20,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 
-    /// <summary>Получает все тренировки</summary>
+    /// <summary>
+    /// Получает все тренировки
+    /// </summary>
     public async Task<IReadOnlyList<TrainingSession>> GetAll()
     {
         return await context.TrainingSessions
@@ -27,7 +31,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
             .ToListAsync();
     }
 
-    /// <summary>Добавляет тренировку</summary>
+    /// <summary>
+    /// Добавляет тренировку
+    /// </summary>
     public async Task Add(TrainingSession entity)
     {
         var member = await context.Members.FindAsync(entity.Member.Id)
@@ -40,7 +46,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
         await context.SaveChangesAsync();
     }
 
-    /// <summary>Обновляет тренировку</summary>
+    /// <summary>
+    /// Обновляет тренировку
+    /// </summary>
     public async Task Update(TrainingSession entity)
     {
         var session = await context.TrainingSessions.FirstOrDefaultAsync(s => s.Id == entity.Id)
@@ -55,7 +63,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
         await context.SaveChangesAsync();
     }
 
-    /// <summary>Удаляет тренировку</summary>
+    /// <summary>
+    /// Удаляет тренировку
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         var session = await context.TrainingSessions.FindAsync(id);
@@ -65,19 +75,25 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
         return true;
     }
 
-    /// <summary>Проверяет наличие тренировок у клиента</summary>
+    /// <summary>
+    /// Проверяет наличие тренировок у клиента
+    /// </summary>
     public Task<bool> HasSessionsForMember(int memberId)
     {
         return context.TrainingSessions.AnyAsync(s => s.Member.Id == memberId);
     }
 
-    /// <summary>Проверяет наличие тренировок у тренера</summary>
+    /// <summary>
+    /// Проверяет наличие тренировок у тренера
+    /// </summary>
     public Task<bool> HasSessionsForTrainer(int trainerId)
     {
         return context.TrainingSessions.AnyAsync(s => s.Trainer.Id == trainerId);
     }
 
-    /// <summary>Получает тренировки клиента</summary>
+    /// <summary>
+    /// Получает тренировки клиента
+    /// </summary>
     public async Task<IReadOnlyList<TrainingSession>> GetByMember(int memberId)
     {
         return await context.TrainingSessions
@@ -88,7 +104,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
             .ToListAsync();
     }
 
-    /// <summary>Получает тренировки тренера</summary>
+    /// <summary>
+    /// Получает тренировки тренера
+    /// </summary>
     public async Task<IReadOnlyList<TrainingSession>> GetByTrainer(int trainerId)
     {
         return await context.TrainingSessions
@@ -99,19 +117,25 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
             .ToListAsync();
     }
 
-    /// <summary>Проверяет, зарегистрирован ли зал в системе</summary>
+    /// <summary>
+    /// Проверяет, зарегистрирован ли зал в системе
+    /// </summary>
     public Task<bool> HallExists(string hallName)
     {
         return context.TrainingSessions.AnyAsync(s => s.HallName == hallName);
     }
 
-    /// <summary>Проверяет занятость зала в указанное время</summary>
+    /// <summary>
+    /// Проверяет занятость зала в указанное время
+    /// </summary>
     public Task<bool> HasSessionInHall(string hallName, DateTime checkTime)
     {
         return context.TrainingSessions.AnyAsync(s => s.HallName == hallName && s.DateTime == checkTime);
     }
 
-    /// <summary>Получает тренировки зала за указанный период</summary>
+    /// <summary>
+    /// Получает тренировки зала за указанный период
+    /// </summary>
     public async Task<IReadOnlyList<TrainingSession>> GetByHallAndPeriod(string hallName, DateTime start, DateTime end)
     {
         return await context.TrainingSessions
@@ -122,7 +146,9 @@ public class TrainingSessionEfRepository(FitnessClubDbContext context) : ITraini
             .ToListAsync();
     }
 
-    /// <summary>Получает идентификаторы пяти самых популярных тренеров</summary>
+    /// <summary>
+    /// Получает идентификаторы пяти самых популярных тренеров
+    /// </summary>
     public async Task<IReadOnlyList<int>> GetTopFiveTrainerIds()
     {
         return await context.TrainingSessions

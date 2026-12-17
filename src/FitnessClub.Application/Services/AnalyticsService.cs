@@ -16,7 +16,9 @@ public class AnalyticsService(
     ITrainingSessionRepository sessionRepo,
     ILogger<AnalyticsService> logger) : IAnalyticsService
 {
-    /// <summary>Возвращает тренеров со стажем работы 5 лет и более</summary>
+    /// <summary>
+    /// Возвращает тренеров со стажем работы 5 лет и более
+    /// </summary>
     public async Task<IList<TrainerDto>> GetTrainersWithFiveOrMoreYearsOfExperience()
     {
         logger.LogInformation("Аналитика: фильтрация тренеров со стажем от 5 лет");
@@ -28,7 +30,9 @@ public class AnalyticsService(
             .ToList();
     }
 
-    /// <summary>Проверяет, свободен ли указанный зал в заданное время</summary>
+    /// <summary>
+    /// Проверяет, свободен ли указанный зал в заданное время
+    /// </summary>
     public async Task<bool> CheckHallAvailability(string hallName, DateTime checkTime)
     {
         logger.LogInformation("Аналитика: проверка доступности зала '{Hall}' на время {Time}", hallName, checkTime);
@@ -39,7 +43,9 @@ public class AnalyticsService(
         return !await sessionRepo.HasSessionInHall(hallName, checkTime);
     }
 
-    /// <summary>Возвращает клиентов с просроченными абонементами</summary>
+    /// <summary>
+    /// Возвращает клиентов с просроченными абонементами
+    /// </summary>
     public async Task<IList<MemberDto>> GetMembersWithExpiredSubscription()
     {
         logger.LogInformation("Аналитика: выгрузка просроченных абонементов");
@@ -52,7 +58,9 @@ public class AnalyticsService(
             .ToList();
     }
 
-    /// <summary>Возвращает тренировки в указанном зале за текущий месяц</summary>
+    /// <summary>
+    /// Возвращает тренировки в указанном зале за текущий месяц
+    /// </summary>
     public async Task<IList<PersonalTrainingSessionDto>> GetSessionsForCurrentMonthInSelectedHall(string hallName)
     {
         logger.LogInformation("Аналитика: занятия текущего месяца в зале '{Hall}'", hallName);
@@ -70,7 +78,9 @@ public class AnalyticsService(
             .ToList();
     }
 
-    /// <summary>Возвращает топ-5 самых популярных тренеров по количеству тренировок</summary>
+    /// <summary>
+    /// Возвращает топ-5 самых популярных тренеров по количеству тренировок
+    /// </summary>
     public async Task<IList<TrainerDto>> GetTopFivePopularTrainers()
     {
         logger.LogInformation("Аналитика: расчет топ-5 популярных тренеров");

@@ -15,7 +15,9 @@ public class TrainerService(
     ITrainingSessionRepository sessionRepo,
     ILogger<TrainerService> logger) : ITrainerService
 {
-    /// <summary>Создает нового тренера</summary>
+    /// <summary>
+    /// Создает нового тренера
+    /// </summary>
     public async Task<TrainerDto> Create(TrainerCreateUpdateDto dto)
     {
         logger.LogInformation("Регистрация нового тренера");
@@ -37,7 +39,9 @@ public class TrainerService(
         return MapToDto(entity);
     }
 
-    /// <summary>Получает тренера по идентификатору</summary>
+    /// <summary>
+    /// Получает тренера по идентификатору
+    /// </summary>
     public async Task<TrainerDto?> Get(int id)
     {
         logger.LogInformation("Запрос тренера с ID: {Id}", id);
@@ -45,7 +49,9 @@ public class TrainerService(
         return target is null ? null : MapToDto(target);
     }
 
-    /// <summary>Получает список всех тренеров</summary>
+    /// <summary>
+    /// Получает список всех тренеров
+    /// </summary>
     public async Task<IList<TrainerDto>> GetAll()
     {
         logger.LogInformation("Запрос списка всех тренеров клуба");
@@ -53,7 +59,9 @@ public class TrainerService(
         return trainers.Select(MapToDto).ToList();
     }
 
-    /// <summary>Обновляет данные тренера</summary>
+    /// <summary>
+    /// Обновляет данные тренера
+    /// </summary>
     public async Task<TrainerDto> Update(TrainerCreateUpdateDto dto, int id)
     {
         logger.LogInformation("Изменение данных тренера ID: {Id}", id);
@@ -73,7 +81,9 @@ public class TrainerService(
         return MapToDto(target);
     }
 
-    /// <summary>Удаляет тренера, если у него нет тренировок</summary>
+    /// <summary>
+    /// Удаляет тренера, если у него нет тренировок
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         logger.LogInformation("Удаление тренера ID: {Id}", id);
@@ -87,7 +97,9 @@ public class TrainerService(
         return await trainerRepo.Delete(id);
     }
 
-    /// <summary>Возвращает персональные тренировки тренера</summary>
+    /// <summary>
+    /// Возвращает персональные тренировки тренера
+    /// </summary>
     public async Task<IList<PersonalTrainingSessionDto>> GetPersonalTrainingSessions(int id)
     {
         logger.LogInformation("Получение тренировок тренера ID: {Id}", id);

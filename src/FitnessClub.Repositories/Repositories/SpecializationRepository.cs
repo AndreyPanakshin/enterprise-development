@@ -13,13 +13,19 @@ public class SpecializationRepository : IRepository<Specialization, int>
 
     public SpecializationRepository(DataSeed data) => _specializations = data.Specializations;
 
-    /// <summary>Получает специализацию по идентификатору</summary>
+    /// <summary>
+    /// Получает специализацию по идентификатору
+    /// </summary>
     public Task<Specialization?> Get(int id) => Task.FromResult(_specializations.SingleOrDefault(s => s.Id == id));
 
-    /// <summary>Получает все специализации</summary>
+    /// <summary>
+    /// Получает все специализации
+    /// </summary>
     public Task<IReadOnlyList<Specialization>> GetAll() => Task.FromResult<IReadOnlyList<Specialization>>(_specializations);
 
-    /// <summary>Добавляет специализацию</summary>
+    /// <summary>
+    /// Добавляет специализацию
+    /// </summary>
     public Task Add(Specialization entity)
     {
         entity.Id = _specializations.Count == 0 ? 1 : _specializations.Max(s => s.Id) + 1;
@@ -27,7 +33,9 @@ public class SpecializationRepository : IRepository<Specialization, int>
         return Task.CompletedTask;
     }
 
-    /// <summary>Обновляет специализацию</summary>
+    /// <summary>
+    /// Обновляет специализацию
+    /// </summary>
     public Task Update(Specialization entity)
     {
         var idx = _specializations.FindIndex(s => s.Id == entity.Id);
@@ -37,7 +45,9 @@ public class SpecializationRepository : IRepository<Specialization, int>
         return Task.CompletedTask;
     }
 
-    /// <summary>Удаляет специализацию</summary>
+    /// <summary>
+    /// Удаляет специализацию
+    /// </summary>
     public async Task<bool> Delete(int id)
     {
         var target = await Get(id);

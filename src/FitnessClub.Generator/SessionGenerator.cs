@@ -4,10 +4,14 @@ using Microsoft.Extensions.Options;
 
 namespace FitnessClub.Generator;
 
-/// <summary>Создаёт записи на персональные тренировки из актуальных данных клуба.</summary>
+/// <summary>
+/// Создаёт записи на персональные тренировки из актуальных данных клуба.
+/// </summary>
 public sealed class SessionGenerator(IOptions<GeneratorOptions> options)
 {
-    /// <summary>Возвращает одну тренировку или пропускает генерацию при пустом справочнике.</summary>
+    /// <summary>
+    /// Возвращает одну тренировку или пропускает генерацию при пустом справочнике.
+    /// </summary>
     public PersonalTrainingSessionCreateUpdateDto? Generate(SessionReferences references)
     {
         if (references.MemberIds is not { Length: > 0 } || references.TrainerIds is not { Length: > 0 })

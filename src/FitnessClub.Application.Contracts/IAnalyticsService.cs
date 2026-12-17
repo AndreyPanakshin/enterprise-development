@@ -9,18 +9,28 @@ namespace FitnessClub.Application.Contracts;
 /// </summary>
 public interface IAnalyticsService
 {
-    /// <summary>Возвращает тренеров со стажем работы 5 лет и более</summary>
+    /// <summary>
+    /// Возвращает тренеров со стажем работы 5 лет и более
+    /// </summary>
     public Task<IList<TrainerDto>> GetTrainersWithFiveOrMoreYearsOfExperience();
 
-    /// <summary>Проверяет, свободен ли указанный зал в заданное время</summary>
+    /// <summary>
+    /// Проверяет, свободен ли указанный зал в заданное время
+    /// </summary>
     public Task<bool> CheckHallAvailability(string hallName, DateTime checkTime);
 
-    /// <summary>Возвращает клиентов с просроченными абонементами</summary>
+    /// <summary>
+    /// Возвращает клиентов с просроченными абонементами
+    /// </summary>
     public Task<IList<MemberDto>> GetMembersWithExpiredSubscription();
 
-    /// <summary>Возвращает тренировки в указанном зале за текущий месяц</summary>
+    /// <summary>
+    /// Возвращает тренировки в указанном зале за текущий месяц
+    /// </summary>
     public Task<IList<PersonalTrainingSessionDto>> GetSessionsForCurrentMonthInSelectedHall(string hallName);
 
-    /// <summary>Возвращает топ-5 самых популярных тренеров по количеству тренировок</summary>
+    /// <summary>
+    /// Возвращает топ-5 самых популярных тренеров по количеству тренировок
+    /// </summary>
     public Task<IList<TrainerDto>> GetTopFivePopularTrainers();
 }
