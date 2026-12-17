@@ -1,7 +1,7 @@
 namespace FitnessClub.Contracts;
 
 /// <summary>
-/// Темы обмена данными о персональных тренировках
+/// Темы и потоки обмена данными о персональных тренировках
 /// </summary>
 public static class SessionSubjects
 {
@@ -11,7 +11,12 @@ public static class SessionSubjects
     public const string Create = "fitnessclub.sessions.create";
 
     /// <summary>
-    /// Запрос актуальных идентификаторов клиентов и тренеров
+    /// Поток JetStream с последней версией справочника
+    /// </summary>
+    public const string ReferenceStream = "FITNESSCLUB_REFERENCES";
+
+    /// <summary>
+    /// Идентификаторы клиентов и тренеров для генерации тренировок
     /// </summary>
     public const string References = "fitnessclub.sessions.references";
 }

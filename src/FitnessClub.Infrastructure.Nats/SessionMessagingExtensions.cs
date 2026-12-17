@@ -4,10 +4,14 @@ using Microsoft.Extensions.Hosting;
 
 namespace FitnessClub.Infrastructure.Nats;
 
-/// <summary>Регистрация обмена данными фитнес-клуба через NATS.</summary>
+/// <summary>
+/// Регистрация обмена данными фитнес-клуба через NATS.
+/// </summary>
 public static class SessionMessagingExtensions
 {
-    /// <summary>Подключает клиент NATS и фоновые обработчики тренировок.</summary>
+    /// <summary>
+    /// Подключает клиент NATS и фоновые обработчики тренировок.
+    /// </summary>
     public static void AddTrainingSessionMessaging(this IHostApplicationBuilder builder)
     {
         if (string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("nats")))
@@ -26,7 +30,16 @@ public static class SessionMessagingExtensions
                 "Время запроса сообщений должно составлять не менее трёх секунд.")
             .ValidateOnStart();
 
+        builder.Services.AddOptions<SessionReferenceOptions>()
+            .BindConfiguration("SessionReferences")
+            .Validate(options => options.RefreshInterval >= TimeSpan.FromSeconds(1)
+                && options.RefreshInterval <= TimeSpan.FromDays(1),
+                "Интервал обновления справочника должен составлять от секунды до суток.")
+            .Validate(options => options.MaxAge > options.RefreshInterval,
+                "Срок хранения справочника должен превышать интервал обновления.")
+            .ValidateOnStart();
+
         builder.Services.AddHostedService<SessionConsumer>();
-        builder.Services.AddHostedService<SessionReferenceResponder>();
+        builder.Services.AddHostedService<SessionReferencePublisher>();
     }
 }
