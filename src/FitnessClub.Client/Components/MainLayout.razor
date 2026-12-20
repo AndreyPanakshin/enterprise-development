@@ -1,0 +1,22 @@
+@inherits LayoutComponentBase
+
+<header class="top">
+    <div class="wrap bar">
+        <NavLink class="brand" href="/" Match="NavLinkMatch.All">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="#bef36f" />
+                <path d="M7 18h22M9 14v8m4-11v14m10-14v14m4-11v8" transform="rotate(-32 18 18)"
+                      fill="none" stroke="#132b30" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+            FitnessClub
+        </NavLink>
+        <nav aria-label="Разделы клуба">
+            <NavLink href="/" Match="NavLinkMatch.All">Расписание</NavLink>
+            <NavLink href="members">Клиенты</NavLink>
+            <NavLink href="trainers">Тренеры</NavLink>
+            <NavLink href="specializations">Специализации</NavLink>
+            <NavLink href="analytics">Аналитика</NavLink>
+        </nav>
+    </div>
+</header>
+<main class="wrap">@Body</main>

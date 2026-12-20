@@ -1,0 +1,103 @@
+@typeparam TItem where TItem : class
+@typeparam TForm where TForm : class
+@typeparam TInput
+@inherits ApiPage
+
+<PageTitle>@Title · FitnessClub</PageTitle>
+<div class="heading">
+    <h1>@Title <span class="count">@_items.Count</span></h1>
+    <button class="primary" disabled="@(Busy || _form is not null)" @onclick="() => Open(null)">
+        <span aria-hidden="true">＋</span> @AddLabel
+    </button>
+</div>
+
+@if (_form is not null)
+{
+    <EditForm Model="_form" OnValidSubmit="SaveAsync" OnInvalidSubmit="ClearNotice" class="panel editor" @key="_form">
+        <DataAnnotationsValidator />
+        <h2>@(_editingId is null ? AddLabel : "Редактирование записи")</h2>
+        <fieldset class="fields" disabled="@Busy">
+            @Fields(_form)
+        </fieldset>
+        <div class="actions">
+            <button type="submit" class="primary" disabled="@Busy">Сохранить</button>
+            <button type="button" disabled="@Busy" @onclick="Close">Отмена</button>
+        </div>
+        <ValidationSummary />
+    </EditForm>
+}
+<Notice Error="@Error" Message="@Message" />
+
+<section class="panel" aria-label="@Title" aria-busy="@Busy">
+    <div class="tools">
+        <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8" /><path d="m15 15 6 6" /></svg>
+            <input type="search" aria-label="Поиск" placeholder="@Placeholder" @bind="_query" @bind:event="oninput" @bind:after="FirstPage" />
+        </label>
+        @if (AutoRefresh)
+        {
+            <select aria-label="Сортировка" @bind="_order" @bind:after="FirstPage">
+                <option value="recent">Сначала новые записи</option>
+                <option value="time">По дате занятия</option>
+            </select>
+            <label class="check live">
+                <input type="checkbox" @bind="_live" />
+                Автообновление · 15 с
+            </label>
+        }
+        <button class="refresh" disabled="@(Busy || _form is not null)" @onclick="ReloadAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /></svg>
+            Обновить
+        </button>
+    </div>
+    @if (_items.Count == 0 && Busy)
+    {
+        <p class="empty" role="status">Загружаем данные…</p>
+    }
+    else if (_filtered.Count == 0)
+    {
+        <p class="empty">@(_items.Count > 0 ? "По вашему запросу ничего не найдено." : "Нет записей для отображения.")</p>
+    }
+    else
+    {
+        <div class="scroll">
+            <table>
+                <thead><tr>@Columns<th class="right">Действия</th></tr></thead>
+                <tbody>
+                    @foreach (var item in _filtered.Skip((_page - 1) * PageSize).Take(PageSize))
+                    {
+                        <tr @key="Id(item)" class="@(_newIds.Contains(Id(item)) ? "fresh" : null)">
+                            @Row(item)
+                            <td class="right">
+                                <button class="icon" title="Изменить" aria-label="Изменить" disabled="@(Busy || _form is not null)" @onclick="() => Open(item)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12 4 4-12 12-5 1zM14 6l4 4" /></svg>
+                                </button>
+                                <button class="icon danger" title="Удалить" aria-label="Удалить" disabled="@(Busy || _form is not null)" @onclick="() => DeleteAsync(item)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7" /></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="paging">
+            <span>Показано @((_page - 1) * PageSize + 1)–@Math.Min(_page * PageSize, _filtered.Count) из @_filtered.Count</span>
+            <button disabled="@(_page == 1)" @onclick="() => _page--">Назад</button>
+            <button disabled="@(_page * PageSize >= _filtered.Count)" @onclick="() => _page++">Далее</button>
+        </div>
+    }
+</section>
+@if (AutoRefresh && _loadedAt.HasValue)
+{
+    <p class="meta">Обновлено в @_loadedAt.Value.ToString("HH:mm:ss").
+        @if (_form is not null)
+        {
+            <span>На время работы с формой автообновление приостановлено.</span>
+        }
+        else if (_newIds.Count > 0)
+        {
+            <span>Новых записей за последнее обновление — @_newIds.Count.</span>
+        }
+    </p>
+}

@@ -1,0 +1,15 @@
+<label>Фамилия<InputText @bind-Value="Person.LastName" maxlength="50" /></label>
+<label>Имя<InputText @bind-Value="Person.FirstName" maxlength="50" /></label>
+<label>Отчество<InputText @bind-Value="Person.Patronymic" maxlength="50" placeholder="Если есть" /></label>
+<label>Дата рождения<InputDate @bind-Value="Person.BirthDate" /></label>
+<label>Пол
+    <InputSelect @bind-Value="Person.Gender">
+        <option value="@Gender.Male">Мужской</option>
+        <option value="@Gender.Female">Женский</option>
+    </InputSelect>
+</label>
+<label>Номер паспорта<InputText @bind-Value="Person.PassportNumber" maxlength="20" /></label>
+
+@code {
+    [Parameter, EditorRequired] public PersonForm Person { get; set; } = default!;
+}
