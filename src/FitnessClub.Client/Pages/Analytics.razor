@@ -1,0 +1,201 @@
+@page "/analytics"
+@inherits ApiPage
+@inject ClubApi Api
+
+<PageTitle>Аналитика · FitnessClub</PageTitle>
+<div class="heading"><h1>Аналитика</h1></div>
+<div class="reports">
+    <aside class="panel" aria-label="Выбор отчёта">
+        @foreach (var report in _reports)
+        {
+            <button disabled="@Busy" class="@(_selected == report.Key ? "chosen" : null)"
+                    @onclick="() => SelectAsync(report.Key)">@report.Value</button>
+        }
+    </aside>
+    <section class="panel results" aria-busy="@Busy">
+        <h2>@_reports[_selected]</h2>
+        @if (HasHall)
+        {
+            <form class="tools" @onsubmit="QueryAsync" @onsubmit:preventDefault>
+                <label>Зал
+                    <input @bind="_hall" @bind:event="oninput" @bind:after="Reset" disabled="@Busy"
+                           maxlength="100" placeholder="Например, Зал A" list="halls" required />
+                </label>
+                <datalist id="halls">
+                    @foreach (var hall in _halls)
+                    {
+                        <option value="@hall"></option>
+                    }
+                </datalist>
+                @if (_selected == Report.Availability)
+                {
+                    <label>Дата и время
+                        <input type="datetime-local" @bind="_time" @bind:after="Reset" disabled="@Busy" required />
+                    </label>
+                }
+                <button class="primary" type="submit" disabled="@Busy">Проверить</button>
+            </form>
+        }
+        <Notice Error="@Error" />
+        @if (Busy)
+        {
+            <p class="empty" role="status">Загружаем отчёт…</p>
+        }
+        else if (_available is not null)
+        {
+            <p class="notice @(_available.Value ? "" : "occupied")" role="status">
+                @_hall · @_time?.ToString("dd.MM.yyyy HH:mm") — @(_available.Value ? "зал свободен" : "зал занят")
+            </p>
+        }
+        else if (_trainers.Count > 0)
+        {
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>№</th><th>Тренер</th><th>Специализация</th><th>Стаж, лет</th></tr></thead>
+                    <tbody>
+                        @for (var index = 0; index < _trainers.Count; index++)
+                        {
+                            var trainer = _trainers[index];
+                            <tr>
+                                <td data-label="Место"><span class="rank">@(index + 1)</span></td>
+                                <td data-label="Тренер"><strong>@Names.Full(trainer)</strong></td>
+                                <td data-label="Специализация">@_specializations.GetValueOrDefault(trainer.SpecializationId, "Не найдена")</td>
+                                <td data-label="Стаж, лет">@trainer.ExperienceYears</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else if (_members.Count > 0)
+        {
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Клиент</th><th>Телефон</th><th>Абонемент истёк</th></tr></thead>
+                    <tbody>
+                        @foreach (var member in _members)
+                        {
+                            <tr>
+                                <td data-label="Клиент">@Names.Full(member)</td><td data-label="Телефон">@member.PhoneNumber</td>
+                                <td data-label="Истёк">@member.MembershipEndDate.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else if (_sessions.Count > 0)
+        {
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Дата и время</th><th>Клиент</th><th>Тренер</th></tr></thead>
+                    <tbody>
+                        @foreach (var session in _sessions.OrderBy(s => s.SessionDateTime))
+                        {
+                            <tr>
+                                <td data-label="Начало">@session.SessionDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td data-label="Клиент">@_people.Member(session.MemberId)</td>
+                                <td data-label="Тренер">@_people.Trainer(session.TrainerId)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else if (_loaded)
+        {
+            <p class="empty">По этому запросу нет записей.</p>
+        }
+    </section>
+</div>
+
+@code {
+    private enum Report { Top, Experienced, Expired, Month, Availability }
+
+    private static readonly Dictionary<Report, string> _reports = new()
+    {
+        [Report.Top] = "Топ-5 тренеров по числу занятий",
+        [Report.Experienced] = "Тренеры со стажем от 5 лет",
+        [Report.Expired] = "Просроченные абонементы",
+        [Report.Month] = "Занятия в зале за текущий месяц",
+        [Report.Availability] = "Проверка занятости зала"
+    };
+
+    private readonly Participants _people = new();
+    private Dictionary<int, string> _specializations = [];
+    private List<TrainerDto> _trainers = [];
+    private List<MemberDto> _members = [];
+    private List<PersonalTrainingSessionDto> _sessions = [];
+    private List<string> _halls = [];
+    private Report _selected;
+    private string _hall = "";
+    private DateTime? _time = DateTime.Today.AddDays(1).AddHours(10);
+    private bool? _available;
+    private bool _loaded;
+    private bool HasHall => _selected is Report.Month or Report.Availability;
+
+    protected override Task OnInitializedAsync() => SelectAsync(Report.Top);
+
+    private void Reset()
+    {
+        ClearNotice();
+        _trainers = [];
+        _members = [];
+        _sessions = [];
+        _available = null;
+        _loaded = false;
+    }
+
+    private Task SelectAsync(Report report)
+    {
+        _selected = report;
+        Reset();
+        if (!HasHall)
+        {
+            return QueryAsync();
+        }
+
+        return RunAsync(async token =>
+        {
+            var sessions = await Api.Sessions.ListAsync(token);
+            _halls = sessions.Select(s => s.HallName).Distinct().Order().ToList();
+            _hall = _halls.FirstOrDefault() ?? "";
+        });
+    }
+
+    private Task QueryAsync()
+    {
+        Reset();
+        return RunAsync(async token =>
+        {
+            if (HasHall && string.IsNullOrWhiteSpace(_hall))
+            {
+                throw new ApiException("Укажите название зала.");
+            }
+
+            switch (_selected)
+            {
+                case Report.Top:
+                case Report.Experienced:
+                    _specializations = (await Api.Specializations.ListAsync(token)).ToDictionary(s => s.Id, s => s.Name);
+                    _trainers = _selected == Report.Top ? await Api.TopAsync(token) : await Api.ExperiencedAsync(token);
+                    break;
+                case Report.Expired:
+                    _members = await Api.ExpiredAsync(token);
+                    break;
+                case Report.Month:
+                    await _people.LoadAsync(Api, token);
+                    _sessions = await Api.MonthAsync(_hall, token);
+                    break;
+                case Report.Availability:
+                    if (_time is null || _time == default(DateTime))
+                    {
+                        throw new ApiException("Укажите дату и время занятия.");
+                    }
+                    _available = await Api.IsFreeAsync(_hall, _time.Value, token);
+                    break;
+            }
+            _loaded = true;
+        });
+    }
+}

@@ -1,0 +1,40 @@
+@page "/members"
+@inject ClubApi Api
+
+<Catalog TItem="MemberDto" TForm="MemberForm" TInput="MemberCreateUpdateDto"
+         Title="Клиенты" AddLabel="Добавить клиента" Placeholder="Поиск по ФИО или телефону"
+         Source="Api.Members" Id="m => m.Id" SearchText="Search" Edit="MemberForm.From" ToInput="form => form.ToInput()">
+    <Columns>
+        <th>Клиент</th><th>Телефон</th><th>Абонемент</th><th>Статус</th>
+    </Columns>
+    <Row Context="member">
+        <td data-label="Клиент"><strong>@Names.Full(member)</strong></td>
+        <td data-label="Телефон">@member.PhoneNumber</td>
+        <td data-label="Абонемент">@member.MembershipStartDate.ToString("dd.MM.yyyy") – @member.MembershipEndDate.ToString("dd.MM.yyyy")</td>
+        <td data-label="Статус">
+            @if (member.MembershipEndDate < Today)
+            {
+                <span class="tag expired">Истёк</span>
+            }
+            else if (member.MembershipStartDate > Today)
+            {
+                <span class="tag trial">Ещё не начался</span>
+            }
+            else
+            {
+                <span class="tag">Действует</span>
+            }
+        </td>
+    </Row>
+    <Fields Context="form">
+        <PersonFields Person="form" />
+        <label>Телефон<InputText type="tel" @bind-Value="form.Phone" maxlength="30" /></label>
+        <label>Начало абонемента<InputDate @bind-Value="form.Start" /></label>
+        <label>Окончание абонемента<InputDate @bind-Value="form.End" /></label>
+    </Fields>
+</Catalog>
+
+@code {
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
+    private static string Search(MemberDto member) => $"{Names.Full(member)} {member.PhoneNumber}";
+}

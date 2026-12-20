@@ -1,0 +1,14 @@
+@page "/specializations"
+@inject ClubApi Api
+
+<Catalog TItem="SpecializationDto" TForm="SpecializationForm" TInput="SpecializationCreateUpdateDto"
+         Title="Специализации" AddLabel="Добавить специализацию" Placeholder="Поиск по названию"
+         Source="Api.Specializations" Id="s => s.Id" SearchText="s => s.Name"
+         Edit="s => new SpecializationForm { Name = s?.Name ?? string.Empty }"
+         ToInput="form => new SpecializationCreateUpdateDto(form.Name.Trim())">
+    <Columns><th>Название специализации</th></Columns>
+    <Row Context="entry"><td data-label="Название"><strong>@entry.Name</strong></td></Row>
+    <Fields Context="form">
+        <label>Название<InputText @bind-Value="form.Name" maxlength="100" /></label>
+    </Fields>
+</Catalog>

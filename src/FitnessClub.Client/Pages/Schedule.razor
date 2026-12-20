@@ -1,0 +1,65 @@
+@page "/"
+@inject ClubApi Api
+
+<Catalog TItem="PersonalTrainingSessionDto" TForm="PersonalTrainingSessionCreateUpdateDto"
+         TInput="PersonalTrainingSessionCreateUpdateDto"
+         Title="Расписание" AddLabel="Записать на тренировку" Placeholder="Клиент, тренер, зал или дата"
+         Source="Api.Sessions" Id="s => s.Id" Date="s => s.SessionDateTime"
+         SearchText="Search" Edit="Edit" ToInput="ToInput" LoadReferences="token => _people.LoadAsync(Api, token)">
+    <Columns>
+        <th>Дата и время</th><th>Клиент</th><th>Тренер</th><th>Зал</th><th>Занятие</th>
+    </Columns>
+    <Row Context="session">
+        <td data-label="Начало"><strong>@session.SessionDateTime.ToString("HH:mm")</strong> <span class="date">@session.SessionDateTime.ToString("dd.MM.yyyy")</span></td>
+        <td data-label="Клиент">@_people.Member(session.MemberId)</td>
+        <td data-label="Тренер">@_people.Trainer(session.TrainerId)</td>
+        <td data-label="Зал">@session.HallName</td>
+        <td data-label="Занятие"><span class="tag @(session.IsTrial ? "trial" : "")">@(session.IsTrial ? "Пробное" : "Обычное")</span></td>
+    </Row>
+    <Fields Context="form">
+        <label>Клиент
+            <InputSelect @bind-Value="form.MemberId" DisplayName="Клиент" required>
+                <option value="">Выберите клиента</option>
+                @foreach (var entry in _people.Members.OrderBy(m => m.Value))
+                {
+                    <option value="@entry.Key">@entry.Value</option>
+                }
+            </InputSelect>
+        </label>
+        <label>Тренер
+            <InputSelect @bind-Value="form.TrainerId" DisplayName="Тренер" required>
+                <option value="">Выберите тренера</option>
+                @foreach (var entry in _people.Trainers.OrderBy(t => t.Value))
+                {
+                    <option value="@entry.Key">@entry.Value</option>
+                }
+            </InputSelect>
+        </label>
+        <label>Дата и время<InputDate Type="InputDateType.DateTimeLocal" @bind-Value="form.SessionDateTime" required /></label>
+        <label>Зал<InputText @bind-Value="form.HallName" maxlength="100" required placeholder="Например, Зал A" /></label>
+        <label class="check"><InputCheckbox @bind-Value="form.IsTrial" />Пробное занятие</label>
+    </Fields>
+</Catalog>
+
+@code {
+    private readonly Participants _people = new();
+
+    private string Search(PersonalTrainingSessionDto session) =>
+        $"{_people.Member(session.MemberId)} {_people.Trainer(session.TrainerId)} {session.HallName} {session.SessionDateTime:dd.MM.yyyy HH:mm}";
+
+    private static PersonalTrainingSessionCreateUpdateDto ToInput(PersonalTrainingSessionCreateUpdateDto form)
+    {
+        form.HallName = form.HallName.Trim();
+        return form;
+    }
+
+    private static PersonalTrainingSessionCreateUpdateDto Edit(PersonalTrainingSessionDto? item) =>
+        item is null ? new() { SessionDateTime = DateTime.Today.AddDays(1).AddHours(10) } : new()
+        {
+            MemberId = item.MemberId,
+            TrainerId = item.TrainerId,
+            SessionDateTime = item.SessionDateTime,
+            HallName = item.HallName,
+            IsTrial = item.IsTrial
+        };
+}

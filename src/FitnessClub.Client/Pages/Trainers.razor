@@ -1,0 +1,44 @@
+@page "/trainers"
+@inject ClubApi Api
+
+<Catalog TItem="TrainerDto" TForm="TrainerForm" TInput="TrainerCreateUpdateDto"
+         Title="Тренеры" AddLabel="Добавить тренера" Placeholder="Поиск по ФИО или специализации"
+         Source="Api.Trainers" Id="t => t.Id" SearchText="Search" Edit="TrainerForm.From"
+         ToInput="form => form.ToInput()" LoadReferences="LoadAsync">
+    <Columns>
+        <th>Тренер</th><th>Специализация</th><th>Стаж, лет</th>
+    </Columns>
+    <Row Context="trainer">
+        <td data-label="Тренер"><strong>@Names.Full(trainer)</strong></td>
+        <td data-label="Специализация">@Specialization(trainer)</td>
+        <td data-label="Стаж, лет">@trainer.ExperienceYears</td>
+    </Row>
+    <Fields Context="form">
+        <PersonFields Person="form" />
+        <label>Специализация
+            <InputSelect @bind-Value="form.SpecializationId">
+                <option value="0">Выберите специализацию</option>
+                @foreach (var entry in _specializations.OrderBy(s => s.Value))
+                {
+                    <option value="@entry.Key">@entry.Value</option>
+                }
+            </InputSelect>
+        </label>
+        <label>Стаж, лет<InputNumber @bind-Value="form.Experience" min="0" max="100" /></label>
+    </Fields>
+</Catalog>
+
+@code {
+    private Dictionary<int, string> _specializations = [];
+
+    private async Task LoadAsync(CancellationToken token)
+    {
+        var items = await Api.Specializations.ListAsync(token);
+        _specializations = items.ToDictionary(s => s.Id, s => s.Name);
+    }
+
+    private string Specialization(TrainerDto trainer) =>
+        _specializations.GetValueOrDefault(trainer.SpecializationId, "Специализация не найдена");
+
+    private string Search(TrainerDto trainer) => $"{Names.Full(trainer)} {Specialization(trainer)}";
+}
