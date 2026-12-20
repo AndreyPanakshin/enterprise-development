@@ -22,6 +22,15 @@ var api = builder.AddProject<Projects.FitnessClub_Api>("fitnessclub-api")
     .WaitFor(database)
     .WaitFor(nats);
 
+var https = api.GetEndpoint("https");
+var apiEndpoint = https.Exists ? https : api.GetEndpoint("http");
+api.WithHttpHealthCheck(() => apiEndpoint, "/health");
+
+builder.AddProject<Projects.FitnessClub_ClientHost>("fitnessclub-client")
+    .WithEnvironment("ApiEndpoint", apiEndpoint)
+    .WaitFor(api)
+    .WithHttpHealthCheck("/health", endpointName: "http");
+
 builder.AddProject<Projects.FitnessClub_Generator>("fitnessclub-generator")
     .WithReference(nats)
     .WaitFor(nats)
